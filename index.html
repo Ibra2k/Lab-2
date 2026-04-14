@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TaskBoard-My Kanban</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <!-- ════════════ HEADER ════════════ -->
+  <header class="site-header">
+    <div class="header-left">
+      <span class="logo-mark">■</span>
+      <h1 class="app-title">TaskBoard</h1>
+      <span class="task-counter" id="taskCounter">0 tasks</span>
+    </div>
+    <div class="header-right">
+      <label for="priorityFilter" class="filter-label">Filter</label>
+      <select id="priorityFilter" class="filter-select">
+        <option value="all">All Priorities</option>
+        <option value="high">🔴 High</option>
+        <option value="medium">🟡 Medium</option>
+        <option value="low">🟢 Low</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- ════════════ BOARD ════════════ -->
+  <main class="board">
+
+    <!-- TO DO -->
+    <section class="column" id="todo">
+      <div class="column-header">
+        <div class="column-title-wrap">
+          <span class="column-dot dot-todo"></span>
+          <h2 class="column-title">To Do</h2>
+        </div>
+        <span class="column-count" id="count-todo">0</span>
+      </div>
+      <ul class="task-list" id="list-todo"></ul>
+      <button class="btn-add" data-column="todo">+ Add Task</button>
+    </section>
+
+    <!-- IN PROGRESS -->
+    <section class="column" id="inprogress">
+      <div class="column-header">
+        <div class="column-title-wrap">
+          <span class="column-dot dot-inprogress"></span>
+          <h2 class="column-title">In Progress</h2>
+        </div>
+        <span class="column-count" id="count-inprogress">0</span>
+      </div>
+      <ul class="task-list" id="list-inprogress"></ul>
+      <button class="btn-add" data-column="inprogress">+ Add Task</button>
+    </section>
+
+    <!-- DONE -->
+    <section class="column" id="done">
+      <div class="column-header">
+        <div class="column-title-wrap">
+          <span class="column-dot dot-done"></span>
+          <h2 class="column-title">Done</h2>
+        </div>
+        <span class="column-count" id="count-done">0</span>
+      </div>
+      <ul class="task-list" id="list-done"></ul>
+      <div class="done-footer">
+        <button class="btn-add" data-column="done">+ Add Task</button>
+        <button class="btn-clear" id="clearDoneBtn">Clear All</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════ MODAL ════════════ -->
+  <div class="modal-overlay is-hidden" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+      <div class="modal-header">
+        <h3 class="modal-heading" id="modalHeading">New Task</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field-label" for="inputTitle">Title <span class="required">*</span></label>
+        <input class="field-input" type="text" id="inputTitle" placeholder="What needs to be done?" maxlength="80" />
+
+        <label class="field-label" for="inputDesc">Description</label>
+        <textarea class="field-input field-textarea" id="inputDesc" placeholder="Add details…" rows="3"></textarea>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="inputPriority">Priority</label>
+            <select class="field-input" id="inputPriority">
+              <option value="high">🔴 High</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="low">🟢 Low</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inputDue">Due Date</label>
+            <input class="field-input" type="date" id="inputDue" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnCancel">Cancel</button>
+        <button class="btn-primary" id="btnSave">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="taskmanager.js"></script>
+</body>
+</html>
